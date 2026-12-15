@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-612-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco6123",
+  "ontologySha256": "8e01fd097ce0b5c643eb0e47a6dfa1124264ab54c6bae077728b0a597eb10238",
+  "ontologyMetadataSha256": "3504cfceba3c6ae05fdc34bf8e34a2268019a91e578b15747a75220ad5abb816",
+  "sdkTreeSha256": "5438cf703ea9e7c8ad1003f544ef35f1f5b9d01854353f278b693068fe898a7b",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "e34482d30d565bd377e382ed11390d5dc3a9607ef5c60487462302560c2370ee"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "923872b194b5824b5d52b6450a391c9d190f2abb7353c4a05ecd85aa5b907337"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "c8b56ba2a9c59f9ad7f8b646ee8a7b0dad4c8039703b9f18ad1bdd681f29af72"
+    },
+    {
+      "path": "sdk/ontology/actions/approveHarvestProposal.ts",
+      "sha256": "7d4c6c205d1b39021be190fb1a3968f93956a9175c9f429e6824f6d1eef56f12"
+    },
+    {
+      "path": "sdk/ontology/actions/deployMonitoringRobot.ts",
+      "sha256": "d6ab4e5e44a8117ee74a343a685a75f7d601d37ff2724a6f2b1c8a507739ee81"
+    },
+    {
+      "path": "sdk/ontology/actions/escalateTreatmentForSignoff.ts",
+      "sha256": "7d322679997f6d03471431c8618628f3aa674f94dd374dbcd32e5f437c1ac80b"
+    },
+    {
+      "path": "sdk/ontology/actions/recordHiveInspection.ts",
+      "sha256": "915786a259abc45f436b1e48bc54eaeb7c4b9045f4597778fc3a515a302816f4"
+    },
+    {
+      "path": "sdk/ontology/actions/submitHarvestProposal.ts",
+      "sha256": "0a9f4d5a33d999d3d02e1394fe424aace2ccec1bdd03833a455ae0920543917d"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "13158730f591fdb65ca571a13fc2279da278a19b14620d1044d269cde14924e3"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "8eaa6c55c33b0b5890b3dcc9f4ffa9afc6e8dd723b6511b36bf6b2e5b42a46da"
+    },
+    {
+      "path": "sdk/ontology/objects/ApiaryAdvisor.ts",
+      "sha256": "98592873db0b09385247553fdd151afe9ba26d30d1aab02412b20587b9338c9c"
+    },
+    {
+      "path": "sdk/ontology/objects/ApiaryHive.ts",
+      "sha256": "e296d5ebf592d91f677fa07e2280e28025b4f1904113a97e6a0f7878f61194b6"
+    },
+    {
+      "path": "sdk/ontology/objects/ApiaryOperationsGovernor.ts",
+      "sha256": "d767f73fec814b523a594ebcaf921946b1c758fa57cd4020a0c75d35d08549a7"
+    },
+    {
+      "path": "sdk/ontology/objects/ColonyTreatmentRecord.ts",
+      "sha256": "04ba9493f988e0622124b854cb1c9fa2283c8fc8202aca515d69bbc74e5b8609"
+    },
+    {
+      "path": "sdk/ontology/objects/HarvestProposal.ts",
+      "sha256": "c8665c01290ce1a53d3edaa9231cc71d14daa9fb2f8e29abe64b79b0fd2409d4"
+    },
+    {
+      "path": "sdk/ontology/objects/HiveMonitoringRobot.ts",
+      "sha256": "55d9677ccb7d4cae99633b96ad91075ca77585270bd82d0662b2f86101a122c2"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
