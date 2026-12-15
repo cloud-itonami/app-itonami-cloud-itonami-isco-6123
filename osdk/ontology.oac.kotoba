@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-6123
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.apiaryoperationsisco6123.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-6123")
+  (:iri-base "https://itonami.cloud/ns/apiary-operations-isco-6123#")
+
+  (class :apiary-operations-isco-6123/ApiaryHive
+    (:extends [:kotoba/Resource])
+    (:implements [:apiary-operations-isco-6123/DomainGovernedArtifact])
+    (:primary-key :apiary-operations-isco-6123/hiveId)
+    (:required [:apiary-operations-isco-6123/hiveId :apiary-operations-isco-6123/colonyName :apiary-operations-isco-6123/sustainableYieldCeilingKg :apiary-operations-isco-6123/currentPopulationFrames :apiary-operations-isco-6123/lastInspectionDate :apiary-operations-isco-6123/isQuarantined :apiary-operations-isco-6123/robotId])
+    (:invariant "A proposed harvest must not exceed the hive's registered sustainable-yield ceiling; exceeding it endangers the colony.")
+    (:meaning "governance"))
+
+  (class :apiary-operations-isco-6123/HarvestProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:apiary-operations-isco-6123/DomainGovernedArtifact])
+    (:primary-key :apiary-operations-isco-6123/proposalId)
+    (:required [:apiary-operations-isco-6123/proposalId :apiary-operations-isco-6123/proposedYieldKg :apiary-operations-isco-6123/harvestSeason :apiary-operations-isco-6123/confidenceScore :apiary-operations-isco-6123/submittedAt :apiary-operations-isco-6123/isApproved :apiary-operations-isco-6123/hiveId :apiary-operations-isco-6123/advisorId :apiary-operations-isco-6123/governorId])
+    (:invariant "Hive-disease treatment and defensive-colony operations always escalate to human sign-off regardless of confidence score.")
+    (:meaning "trust-control"))
+
+  (class :apiary-operations-isco-6123/ApiaryAdvisor
+    (:extends [:kotoba/Resource])
+    (:implements [:apiary-operations-isco-6123/DomainGovernedArtifact])
+    (:primary-key :apiary-operations-isco-6123/advisorId)
+    (:required [:apiary-operations-isco-6123/advisorId :apiary-operations-isco-6123/modelVersion :apiary-operations-isco-6123/lastRunAt :apiary-operations-isco-6123/recommendationCount :apiary-operations-isco-6123/isActive])
+    (:invariant "The governor never dispatches hardware directly; it only gates what the hive-monitoring robot may execute.")
+    (:meaning "governance"))
+
+  (class :apiary-operations-isco-6123/ApiaryOperationsGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:apiary-operations-isco-6123/DomainGovernedArtifact])
+    (:primary-key :apiary-operations-isco-6123/governorId)
+    (:required [:apiary-operations-isco-6123/governorId :apiary-operations-isco-6123/trustControlLevel :apiary-operations-isco-6123/lastDecisionAt :apiary-operations-isco-6123/escalationQueueSize :apiary-operations-isco-6123/isOnline])
+    (:invariant "The langgraph StateGraph follows the sequence intake → advise → govern → decide → commit/hold with human-approval interrupt.")
+    (:meaning "process"))
+
+  (class :apiary-operations-isco-6123/HiveMonitoringRobot
+    (:extends [:kotoba/Resource])
+    (:implements [:apiary-operations-isco-6123/DomainGovernedArtifact])
+    (:primary-key :apiary-operations-isco-6123/robotId)
+    (:required [:apiary-operations-isco-6123/robotId :apiary-operations-isco-6123/telemetryFrequencyHz :apiary-operations-isco-6123/batteryLevelPercent :apiary-operations-isco-6123/lastCommandExecutedAt :apiary-operations-isco-6123/isDeployed])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Physical-AI robot that executes telemetry and treatment commands gated by the governor."))
+
+  (class :apiary-operations-isco-6123/ColonyTreatmentRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:apiary-operations-isco-6123/DomainGovernedArtifact])
+    (:primary-key :apiary-operations-isco-6123/treatmentId)
+    (:required [:apiary-operations-isco-6123/treatmentId :apiary-operations-isco-6123/treatmentType :apiary-operations-isco-6123/dosageMg :apiary-operations-isco-6123/approvedBy :apiary-operations-isco-6123/approvedAt :apiary-operations-isco-6123/isEscalated :apiary-operations-isco-6123/hiveId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Record of a hive treatment event requiring mandatory human sign-off."))
+
+  (relation :apiary-operations-isco-6123/hiveHarvestProposals
+    (:from :apiary-operations-isco-6123/ApiaryHive)
+    (:to :apiary-operations-isco-6123/HarvestProposal)
+    (:foreign-key :apiary-operations-isco-6123/hiveId))
+
+  (relation :apiary-operations-isco-6123/advisorRecommendations
+    (:from :apiary-operations-isco-6123/ApiaryAdvisor)
+    (:to :apiary-operations-isco-6123/HarvestProposal)
+    (:foreign-key :apiary-operations-isco-6123/advisorId))
+
+  (relation :apiary-operations-isco-6123/governorDecisions
+    (:from :apiary-operations-isco-6123/ApiaryOperationsGovernor)
+    (:to :apiary-operations-isco-6123/HarvestProposal)
+    (:foreign-key :apiary-operations-isco-6123/governorId))
+
+  (relation :apiary-operations-isco-6123/robotMonitorsHive
+    (:from :apiary-operations-isco-6123/HiveMonitoringRobot)
+    (:to :apiary-operations-isco-6123/ApiaryHive)
+    (:foreign-key :apiary-operations-isco-6123/robotId))
+
+  (relation :apiary-operations-isco-6123/hiveTreatmentRecords
+    (:from :apiary-operations-isco-6123/ApiaryHive)
+    (:to :apiary-operations-isco-6123/ColonyTreatmentRecord)
+    (:foreign-key :apiary-operations-isco-6123/hiveId))
+
+  (action :apiary-operations-isco-6123/submit-harvest-proposal
+    (:target :apiary-operations-isco-6123/HarvestProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new harvest proposal for a hive, validated against the sustainable-yield ceiling."))
+
+  (action :apiary-operations-isco-6123/approve-harvest-proposal
+    (:target :apiary-operations-isco-6123/HarvestProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Governor approves a harvest proposal after yield-ceiling arithmetic check."))
+
+  (action :apiary-operations-isco-6123/escalate-treatment-for-signoff
+    (:target :apiary-operations-isco-6123/ColonyTreatmentRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flags a colony treatment record for mandatory human approval regardless of confidence."))
+
+  (action :apiary-operations-isco-6123/deploy-monitoring-robot
+    (:target :apiary-operations-isco-6123/HiveMonitoringRobot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assigns a physical-AI robot to monitor a specific hive colony."))
+
+  (action :apiary-operations-isco-6123/record-hive-inspection
+    (:target :apiary-operations-isco-6123/ApiaryHive)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the hive's last inspection timestamp and population frame count."))
+
+)
