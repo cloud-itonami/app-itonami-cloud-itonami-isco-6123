@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-6123" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-612-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.apiaryoperationsisco6123" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco6123" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco6123" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Apiary Operations Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Governed ontology for independent apiary operations (ISCO-08 6123) covering hive management, harvest governance, and physical-AI colony monitoring." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/apiary-operations-isco-6123-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-6123 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-6123: cloud-itonami-isco-6123" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco6123ToRepositoryAnchor",
+    "fromObject": "Isco6123SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco6123ToCanonicalParent",
+    "fromObject": "Isco6123SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 8 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-6123-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "ApiaryHive": "hiveId",
-  "HarvestProposal": "proposalId",
-  "ApiaryAdvisor": "advisorId",
-  "ApiaryOperationsGovernor": "governorId",
-  "HiveMonitoringRobot": "robotId",
-  "ColonyTreatmentRecord": "treatmentId"
+  "Isco6123SchemeEntry": "schemeEntryId",
+  "Isco6123ConceptNode": "conceptNodeId",
+  "Isco6123CrosswalkEdge": "crosswalkEdgeId",
+  "Isco6123Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "submit-harvest-proposal": {
-    "objectType": "HarvestProposal",
-    "primaryKey": "proposalId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco6123SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "approve-harvest-proposal": {
-    "objectType": "HarvestProposal",
-    "primaryKey": "proposalId"
+  "register-concept-node": {
+    "objectType": "Isco6123ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "escalate-treatment-for-signoff": {
-    "objectType": "ColonyTreatmentRecord",
-    "primaryKey": "treatmentId"
-  },
-  "deploy-monitoring-robot": {
-    "objectType": "HiveMonitoringRobot",
-    "primaryKey": "robotId"
-  },
-  "record-hive-inspection": {
-    "objectType": "ApiaryHive",
-    "primaryKey": "hiveId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco6123CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

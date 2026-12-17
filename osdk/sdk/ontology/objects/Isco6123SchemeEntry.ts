@@ -1,9 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ApiaryHive } from './ApiaryHive.js';
-import type { ApiaryAdvisor } from './ApiaryAdvisor.js';
-import type { ApiaryOperationsGovernor } from './ApiaryOperationsGovernor.js';
+import type { Isco6123ConceptNode } from './Isco6123ConceptNode.js';
+import type { Isco6123Receipt } from './Isco6123Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,43 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace HarvestProposal {
+export namespace Isco6123SchemeEntry {
   export type PropertyKeys =
-    | 'advisorId'
-    | 'confidenceScore'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorId'
-    | 'harvestSeason'
-    | 'hiveId'
-    | 'isApproved'
-    | 'proposalId'
-    | 'proposedYieldKg'
-    | 'submittedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly advisedBy: $SingleLinkAccessor<ApiaryAdvisor>;
-    readonly governedBy: $SingleLinkAccessor<ApiaryOperationsGovernor>;
-    readonly sourceHive: $SingleLinkAccessor<ApiaryHive>;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Isco6123ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Isco6123Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdvisorId'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly advisorId: $PropType['string'] | undefined;
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConfidenceScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly confidenceScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CodebookDigest'
+     */
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,45 +88,33 @@ export namespace HarvestProposal {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly governorId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HarvestSeason'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly harvestSeason: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HiveId'
+     *   display name: 'RevisionLabel'
      */
-    readonly hiveId: $PropType['string'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'SchemeCode'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposalId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly proposalId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'ProposedYieldKg'
-     */
-    readonly proposedYieldKg: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SubmittedAt'
-     */
-    readonly submittedAt: $PropType['timestamp'] | undefined;
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -135,35 +130,35 @@ export namespace HarvestProposal {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<HarvestProposal, HarvestProposal.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco6123SchemeEntry, Isco6123SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HarvestProposal.Props = keyof HarvestProposal.Props,
-  > = $Osdk.Instance<HarvestProposal, OPTIONS, K>;
+    K extends keyof Isco6123SchemeEntry.Props = keyof Isco6123SchemeEntry.Props,
+  > = $Osdk.Instance<Isco6123SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HarvestProposal.Props = keyof HarvestProposal.Props,
+    K extends keyof Isco6123SchemeEntry.Props = keyof Isco6123SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface HarvestProposal extends $ObjectTypeDefinition {
+export interface Isco6123SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'HarvestProposal';
-  primaryKeyApiName: 'proposalId';
+  apiName: 'Isco6123SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: HarvestProposal.ObjectSet;
-    props: HarvestProposal.Props;
-    linksType: HarvestProposal.Links;
-    strictProps: HarvestProposal.StrictProps;
-    requiredProps: 'proposalId';
-    apiName: 'HarvestProposal';
-    description: 'A proposed honey harvest event subject to yield-ceiling governance.';
-    displayName: 'Harvest Proposal';
+    objectSet: Isco6123SchemeEntry.ObjectSet;
+    props: Isco6123SchemeEntry.Props;
+    linksType: Isco6123SchemeEntry.Links;
+    strictProps: Isco6123SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Isco6123SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISCO-6123).';
+    displayName: 'ISCO-6123 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -171,32 +166,39 @@ export interface HarvestProposal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      advisedBy: $ObjectMetadata.Link<ApiaryAdvisor, false>;
-      governedBy: $ObjectMetadata.Link<ApiaryOperationsGovernor, false>;
-      sourceHive: $ObjectMetadata.Link<ApiaryHive, false>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Isco6123ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Isco6123Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'proposalId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AdvisorId'
+       *   display name: 'CanonicalParentScheme'
        */
-      advisorId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConfidenceScore'
+       *   display name: 'CanonicalTargetId'
        */
-      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CodebookDigest'
+       */
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,45 +226,33 @@ export interface HarvestProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorId'
+       *   display name: 'OntologyVerificationState'
        */
-      governorId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HarvestSeason'
+       *   display name: 'RepositoryAnchorId'
        */
-      harvestSeason: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HiveId'
+       *   display name: 'RevisionLabel'
        */
-      hiveId: $PropertyDef<'string', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'SchemeCode'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalId'
+       *   display name: 'SchemeEntryId'
        */
-      proposalId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ProposedYieldKg'
-       */
-      proposedYieldKg: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SubmittedAt'
-       */
-      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -276,21 +266,21 @@ export interface HarvestProposal extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.HarvestProposal';
+    rid: 'ri.Isco6123SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'proposalId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const HarvestProposal = {
+export const Isco6123SchemeEntry = {
   type: 'object',
-  apiName: 'HarvestProposal',
+  apiName: 'Isco6123SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'proposalId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.HarvestProposal',
+    rid: 'ri.Isco6123SchemeEntry',
   },
-} satisfies HarvestProposal & { internalDoNotUseMetadata: { rid: string } } as HarvestProposal;
+} satisfies Isco6123SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isco6123SchemeEntry;
