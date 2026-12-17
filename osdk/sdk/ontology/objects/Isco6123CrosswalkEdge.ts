@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { HarvestProposal } from './HarvestProposal.js';
-import type { HiveMonitoringRobot } from './HiveMonitoringRobot.js';
-import type { ColonyTreatmentRecord } from './ColonyTreatmentRecord.js';
+import type { Isco6123ConceptNode } from './Isco6123ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,35 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ApiaryHive {
+export namespace Isco6123CrosswalkEdge {
   export type PropertyKeys =
-    | 'colonyName'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'currentPopulationFrames'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hiveId'
-    | 'isQuarantined'
-    | 'lastInspectionDate'
-    | 'robotId'
-    | 'sustainableYieldCeilingKg'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly harvestProposals: HarvestProposal.ObjectSet;
-    readonly monitoringRobot: $SingleLinkAccessor<HiveMonitoringRobot>;
-    readonly treatmentRecords: ColonyTreatmentRecord.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco6123ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ColonyName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly colonyName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,9 +58,9 @@ export namespace ApiaryHive {
     /**
      *   property status: active
      *
-     *   display name: 'CurrentPopulationFrames'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly currentPopulationFrames: $PropType['integer'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -79,33 +82,33 @@ export namespace ApiaryHive {
     /**
      *   property status: active
      *
-     *   display name: 'HiveId'
+     *   display name: 'MappingRelation'
      */
-    readonly hiveId: $PropType['string'];
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsQuarantined'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isQuarantined: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastInspectionDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lastInspectionDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RobotId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly robotId: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SustainableYieldCeilingKg'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly sustainableYieldCeilingKg: $PropType['double'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,35 +124,35 @@ export namespace ApiaryHive {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ApiaryHive, ApiaryHive.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco6123CrosswalkEdge, Isco6123CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ApiaryHive.Props = keyof ApiaryHive.Props,
-  > = $Osdk.Instance<ApiaryHive, OPTIONS, K>;
+    K extends keyof Isco6123CrosswalkEdge.Props = keyof Isco6123CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco6123CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ApiaryHive.Props = keyof ApiaryHive.Props,
+    K extends keyof Isco6123CrosswalkEdge.Props = keyof Isco6123CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ApiaryHive extends $ObjectTypeDefinition {
+export interface Isco6123CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ApiaryHive';
-  primaryKeyApiName: 'hiveId';
+  apiName: 'Isco6123CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ApiaryHive.ObjectSet;
-    props: ApiaryHive.Props;
-    linksType: ApiaryHive.Links;
-    strictProps: ApiaryHive.StrictProps;
-    requiredProps: 'hiveId';
-    apiName: 'ApiaryHive';
-    description: 'A registered beehive colony with sustainable-yield ceiling and health status.';
-    displayName: 'Apiary Hive';
+    objectSet: Isco6123CrosswalkEdge.ObjectSet;
+    props: Isco6123CrosswalkEdge.Props;
+    linksType: Isco6123CrosswalkEdge.Links;
+    strictProps: Isco6123CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco6123CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-6123 concepts to external registries.';
+    displayName: 'ISCO-6123 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,26 +160,30 @@ export interface ApiaryHive extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      harvestProposals: $ObjectMetadata.Link<HarvestProposal, true>;
-      monitoringRobot: $ObjectMetadata.Link<HiveMonitoringRobot, false>;
-      treatmentRecords: $ObjectMetadata.Link<ColonyTreatmentRecord, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco6123ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'hiveId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ColonyName'
+       *   display name: 'CanonicalTargetId'
        */
-      colonyName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,9 +193,9 @@ export interface ApiaryHive extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CurrentPopulationFrames'
+       *   display name: 'CrosswalkEdgeId'
        */
-      currentPopulationFrames: $PropertyDef<'integer', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,33 +217,33 @@ export interface ApiaryHive extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HiveId'
+       *   display name: 'MappingRelation'
        */
-      hiveId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsQuarantined'
+       *   display name: 'OntologyVerificationState'
        */
-      isQuarantined: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastInspectionDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      lastInspectionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotId'
+       *   display name: 'TargetConceptCode'
        */
-      robotId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SustainableYieldCeilingKg'
+       *   display name: 'TargetSchemeCode'
        */
-      sustainableYieldCeilingKg: $PropertyDef<'double', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -250,21 +257,21 @@ export interface ApiaryHive extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ApiaryHive';
+    rid: 'ri.Isco6123CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'hiveId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ApiaryHive = {
+export const Isco6123CrosswalkEdge = {
   type: 'object',
-  apiName: 'ApiaryHive',
+  apiName: 'Isco6123CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'hiveId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ApiaryHive',
+    rid: 'ri.Isco6123CrosswalkEdge',
   },
-} satisfies ApiaryHive & { internalDoNotUseMetadata: { rid: string } } as ApiaryHive;
+} satisfies Isco6123CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco6123CrosswalkEdge;

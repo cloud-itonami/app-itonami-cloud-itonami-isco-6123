@@ -1,6 +1,6 @@
-export { ApiaryAdvisor } from './objects/ApiaryAdvisor.js';
-export { ApiaryHive } from './objects/ApiaryHive.js';
-export { ApiaryOperationsGovernor } from './objects/ApiaryOperationsGovernor.js';
-export { ColonyTreatmentRecord } from './objects/ColonyTreatmentRecord.js';
-export { HarvestProposal } from './objects/HarvestProposal.js';
-export { HiveMonitoringRobot } from './objects/HiveMonitoringRobot.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco6123ConceptNode } from './objects/Isco6123ConceptNode.js';
+export { Isco6123CrosswalkEdge } from './objects/Isco6123CrosswalkEdge.js';
+export { Isco6123Receipt } from './objects/Isco6123Receipt.js';
+export { Isco6123SchemeEntry } from './objects/Isco6123SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

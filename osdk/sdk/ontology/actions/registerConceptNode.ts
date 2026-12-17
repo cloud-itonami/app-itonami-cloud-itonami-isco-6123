@@ -8,20 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace submitHarvestProposal {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    advisorId: {
-      displayName: 'AdvisorId';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    confidenceScore: {
-      displayName: 'ConfidenceScore';
+    classificationCode: {
+      displayName: 'ClassificationCode';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,47 +59,35 @@ export namespace submitHarvestProposal {
       nullable: false;
       type: 'string';
     };
-    governorId: {
-      displayName: 'GovernorId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    harvestSeason: {
-      displayName: 'HarvestSeason';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
-    hiveId: {
-      displayName: 'HiveId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    isApproved: {
-      displayName: 'IsApproved';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    proposalId: {
-      displayName: 'ProposalId';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    proposedYieldKg: {
-      displayName: 'ProposedYieldKg';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    submittedAt: {
-      displayName: 'SubmittedAt';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -104,12 +104,16 @@ export namespace submitHarvestProposal {
   };
 
   /**
-   * Creates a new harvest proposal for a hive, validated against the sustainable-yield ceiling.
+   * Deterministically register a ISCO-6123 concept node from the official codebook.
    */
   export interface Params {
-    readonly advisorId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly confidenceScore: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -119,19 +123,15 @@ export namespace submitHarvestProposal {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly governorId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly harvestSeason: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly hiveId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly proposalId: ActionParam.PrimitiveType<'string'>;
-
-    readonly proposedYieldKg: ActionParam.PrimitiveType<'double'>;
-
-    readonly submittedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -141,71 +141,71 @@ export namespace submitHarvestProposal {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new harvest proposal for a hive, validated against the sustainable-yield ceiling.
+     * Deterministically register a ISCO-6123 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: submitHarvestProposal.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<submitHarvestProposal.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Creates a new harvest proposal for a hive, validated against the sustainable-yield ceiling.
+ * Deterministically register a ISCO-6123 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [advisorId]
- * @param {ActionParam.PrimitiveType<"double">} confidenceScore
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [governorId]
- * @param {ActionParam.PrimitiveType<"string">} harvestSeason
- * @param {ActionParam.PrimitiveType<"string">} [hiveId]
- * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
- * @param {ActionParam.PrimitiveType<"string">} proposalId
- * @param {ActionParam.PrimitiveType<"double">} proposedYieldKg
- * @param {ActionParam.PrimitiveType<"timestamp">} [submittedAt]
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface submitHarvestProposal extends ActionDefinition<submitHarvestProposal.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'submitHarvestProposal';
-    description: 'Creates a new harvest proposal for a hive, validated against the sustainable-yield ceiling.';
-    displayName: 'Submit Harvest Proposal';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISCO-6123 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      HarvestProposal: {
+      Isco6123ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: submitHarvestProposal.ParamsDefinition;
-    rid: 'ri.action.submit-harvest-proposal';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'submit-harvest-proposal';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: submitHarvestProposal.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'submitHarvestProposal';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'submit-harvest-proposal';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const submitHarvestProposal: submitHarvestProposal = {
-  apiName: 'submitHarvestProposal',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'submit-harvest-proposal',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };

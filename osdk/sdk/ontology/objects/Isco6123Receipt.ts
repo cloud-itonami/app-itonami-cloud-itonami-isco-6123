@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ApiaryHive } from './ApiaryHive.js';
+import type { Isco6123SchemeEntry } from './Isco6123SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,31 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace HiveMonitoringRobot {
+export namespace Isco6123Receipt {
   export type PropertyKeys =
-    | 'batteryLevelPercent'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isDeployed'
-    | 'lastCommandExecutedAt'
-    | 'robotId'
-    | 'telemetryFrequencyHz'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly monitoredHives: ApiaryHive.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco6123SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatteryLevelPercent'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batteryLevelPercent: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,27 +70,39 @@ export namespace HiveMonitoringRobot {
     /**
      *   property status: active
      *
-     *   display name: 'IsDeployed'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isDeployed: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastCommandExecutedAt'
+     *   display name: 'ReceiptId'
      */
-    readonly lastCommandExecutedAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RobotId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly robotId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TelemetryFrequencyHz'
+     *   display name: 'RootCid'
      */
-    readonly telemetryFrequencyHz: $PropType['integer'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,38 +115,44 @@ export namespace HiveMonitoringRobot {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<HiveMonitoringRobot, HiveMonitoringRobot.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco6123Receipt, Isco6123Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HiveMonitoringRobot.Props = keyof HiveMonitoringRobot.Props,
-  > = $Osdk.Instance<HiveMonitoringRobot, OPTIONS, K>;
+    K extends keyof Isco6123Receipt.Props = keyof Isco6123Receipt.Props,
+  > = $Osdk.Instance<Isco6123Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HiveMonitoringRobot.Props = keyof HiveMonitoringRobot.Props,
+    K extends keyof Isco6123Receipt.Props = keyof Isco6123Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface HiveMonitoringRobot extends $ObjectTypeDefinition {
+export interface Isco6123Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'HiveMonitoringRobot';
-  primaryKeyApiName: 'robotId';
+  apiName: 'Isco6123Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: HiveMonitoringRobot.ObjectSet;
-    props: HiveMonitoringRobot.Props;
-    linksType: HiveMonitoringRobot.Links;
-    strictProps: HiveMonitoringRobot.StrictProps;
-    requiredProps: 'robotId';
-    apiName: 'HiveMonitoringRobot';
-    description: 'Physical-AI robot that executes telemetry and treatment commands gated by the governor.';
-    displayName: 'Hive Monitoring Robot';
+    objectSet: Isco6123Receipt.ObjectSet;
+    props: Isco6123Receipt.Props;
+    linksType: Isco6123Receipt.Links;
+    strictProps: Isco6123Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco6123Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-6123.';
+    displayName: 'ISCO-6123 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,24 +160,24 @@ export interface HiveMonitoringRobot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      monitoredHives: $ObjectMetadata.Link<ApiaryHive, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco6123SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'robotId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatteryLevelPercent'
+       *   display name: 'CanonicalTargetId'
        */
-      batteryLevelPercent: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,27 +205,39 @@ export interface HiveMonitoringRobot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDeployed'
+       *   display name: 'OntologyVerificationState'
        */
-      isDeployed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastCommandExecutedAt'
+       *   display name: 'ReceiptId'
        */
-      lastCommandExecutedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotId'
+       *   display name: 'RepositoryAnchorId'
        */
-      robotId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TelemetryFrequencyHz'
+       *   display name: 'RootCid'
        */
-      telemetryFrequencyHz: $PropertyDef<'integer', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,22 +250,28 @@ export interface HiveMonitoringRobot extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.HiveMonitoringRobot';
+    rid: 'ri.Isco6123Receipt';
     status: 'ACTIVE';
-    titleProperty: 'robotId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const HiveMonitoringRobot = {
+export const Isco6123Receipt = {
   type: 'object',
-  apiName: 'HiveMonitoringRobot',
+  apiName: 'Isco6123Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'robotId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.HiveMonitoringRobot',
+    rid: 'ri.Isco6123Receipt',
   },
-} satisfies HiveMonitoringRobot & { internalDoNotUseMetadata: { rid: string } } as HiveMonitoringRobot;
+} satisfies Isco6123Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco6123Receipt;
